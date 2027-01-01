@@ -1,0 +1,47 @@
+{
+  "project_id": "amino-acid",
+  "display_name": "氨基酸多模态识别",
+  "target_column": "analyte",
+  "group_column": "preparation_id",
+  "batch_column": "batch_id",
+  "id_column": "sample_id",
+  "channels": {
+    "colorimetric": {
+      "name": "比色",
+      "type": "colorimetric",
+      "features": ["R", "G", "B", "A520"]
+    },
+    "fluorescence": {
+      "name": "荧光",
+      "type": "fluorescence",
+      "features": ["I450", "I520"]
+    },
+    "photothermal": {
+      "name": "光热",
+      "type": "photothermal",
+      "features": ["T0", "Tmax", "T_0s", "T_10s", "T_20s", "T_30s"]
+    },
+    "electrochemical_extension": {
+      "name": "电化学扩展接口",
+      "type": "electrochemical",
+      "features": ["Echem_peak"],
+      "required": false,
+      "description": "预留接口，不纳入默认模型"
+    },
+    "sers_extension": {
+      "name": "SERS 扩展接口",
+      "type": "sers",
+      "features": ["SERS_peak"],
+      "required": false,
+      "description": "预留接口，不纳入默认模型"
+    }
+  },
+  "derived_features": [
+    {"name": "I450_I520_ratio", "type": "ratio", "numerator": "I450", "denominator": "I520"},
+    {"name": "DeltaTmax", "type": "delta", "value": "Tmax", "reference": "T0"},
+    {"name": "kT", "type": "slope", "columns": ["T_0s", "T_10s", "T_20s", "T_30s"], "times": [0, 10, 20, 30]}
+  ],
+  "model_features": ["R", "G", "B", "A520", "I450", "I520", "I450_I520_ratio", "DeltaTmax", "kT"],
+  "critical_features": ["R", "G", "B", "A520", "I450", "I520", "T0", "Tmax", "T_0s", "T_10s", "T_20s", "T_30s"],
+  "notes": "保留 V5.5 氨基酸入口；电化学和 SERS 仅保留扩展字段，不进入默认模型。"
+}

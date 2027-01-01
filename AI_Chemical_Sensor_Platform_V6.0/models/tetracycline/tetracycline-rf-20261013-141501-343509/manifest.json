@@ -1,0 +1,244 @@
+{
+  "project_id": "tetracycline",
+  "model_name": "RF",
+  "version": "tetracycline-rf-20261013-141501-343509",
+  "feature_names": [
+    "R",
+    "G",
+    "B",
+    "A652",
+    "I360",
+    "I560",
+    "I360_I560_ratio",
+    "DeltaTmax",
+    "kT"
+  ],
+  "metrics": {
+    "cross_validation": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "cv_macro_f1_mean": 1.0,
+      "cv_macro_f1_std": 0.0,
+      "cv_splits": 5
+    },
+    "validation": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "labels": [
+        "CTC",
+        "DOX",
+        "OTC",
+        "TC"
+      ],
+      "per_class_recall": {
+        "CTC": 1.0,
+        "DOX": 1.0,
+        "OTC": 1.0,
+        "TC": 1.0
+      }
+    },
+    "test": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "labels": [
+        "CTC",
+        "DOX",
+        "OTC",
+        "TC"
+      ],
+      "per_class_recall": {
+        "CTC": 1.0,
+        "DOX": 1.0,
+        "OTC": 1.0,
+        "TC": 1.0
+      }
+    }
+  },
+  "training_metadata": {
+    "created_at": "2026-10-13T14:15:01",
+    "n_train": 48,
+    "n_validation": 16,
+    "n_test": 16,
+    "group_column": "preparation_id",
+    "batch_column": "batch_id"
+  },
+  "config": {
+    "project_id": "tetracycline",
+    "display_name": "四环素类多模态识别",
+    "target_column": "analyte",
+    "group_column": "preparation_id",
+    "batch_column": "batch_id",
+    "id_column": "sample_id",
+    "metadata_columns": [
+      "sample_id",
+      "preparation_id",
+      "batch_id",
+      "analyte",
+      "concentration",
+      "concentration_unit",
+      "matrix",
+      "measurement_id",
+      "split_role"
+    ],
+    "channels": {
+      "colorimetric": {
+        "name": "比色",
+        "type": "colorimetric",
+        "features": [
+          "R",
+          "G",
+          "B",
+          "A652"
+        ],
+        "required": true,
+        "description": "图像 RGB 与 652 nm 吸光度"
+      },
+      "fluorescence": {
+        "name": "荧光",
+        "type": "fluorescence",
+        "features": [
+          "I360",
+          "I560"
+        ],
+        "required": true,
+        "description": "双波长荧光强度与比率"
+      },
+      "photothermal": {
+        "name": "光热",
+        "type": "photothermal",
+        "features": [
+          "T0",
+          "Tmax",
+          "T_0s",
+          "T_10s",
+          "T_20s",
+          "T_30s"
+        ],
+        "required": true,
+        "description": "温度变化与初始升温斜率"
+      }
+    },
+    "derived_features": [
+      {
+        "name": "I360_I560_ratio",
+        "type": "ratio",
+        "numerator": "I360",
+        "denominator": "I560"
+      },
+      {
+        "name": "DeltaTmax",
+        "type": "delta",
+        "value": "Tmax",
+        "reference": "T0"
+      },
+      {
+        "name": "kT",
+        "type": "slope",
+        "columns": [
+          "T_0s",
+          "T_10s",
+          "T_20s",
+          "T_30s"
+        ],
+        "times": [
+          0,
+          10,
+          20,
+          30
+        ]
+      }
+    ],
+    "model_features": [
+      "R",
+      "G",
+      "B",
+      "A652",
+      "I360",
+      "I560",
+      "I360_I560_ratio",
+      "DeltaTmax",
+      "kT"
+    ],
+    "critical_features": [
+      "R",
+      "G",
+      "B",
+      "A652",
+      "I360",
+      "I560",
+      "T0",
+      "Tmax",
+      "T_0s",
+      "T_10s",
+      "T_20s",
+      "T_30s"
+    ],
+    "blank_selector": null,
+    "notes": "保留 V5.5 四环素入口，并升级为三模态、分组拆分和开放集拒识。"
+  },
+  "open_set_validation": {
+    "n_validation": 16,
+    "n_correct_used": 16,
+    "known_validation_accuracy": 1.0,
+    "global_accept_confidence": 1.0,
+    "global_review_confidence": 1.0,
+    "global_accept_distance": 2.346115768653111,
+    "global_review_distance": 2.5966275126481175
+  }
+}

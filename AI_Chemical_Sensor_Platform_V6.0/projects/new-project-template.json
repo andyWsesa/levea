@@ -1,0 +1,19 @@
+{
+  "project_id": "new-project-template",
+  "display_name": "新检测项目模板",
+  "target_column": "analyte",
+  "group_column": "preparation_id",
+  "batch_column": "batch_id",
+  "id_column": "sample_id",
+  "channels": {
+    "colorimetric": {"name": "比色", "type": "colorimetric", "features": ["R", "G", "B"]},
+    "fluorescence": {"name": "荧光", "type": "fluorescence", "features": ["I_peak"]},
+    "photothermal": {"name": "光热", "type": "photothermal", "features": ["T0", "Tmax"]}
+  },
+  "derived_features": [
+    {"name": "DeltaTmax", "type": "delta", "value": "Tmax", "reference": "T0"}
+  ],
+  "model_features": ["R", "G", "B", "I_peak", "DeltaTmax"],
+  "critical_features": ["R", "G", "B", "I_peak", "T0", "Tmax"],
+  "notes": "复制本文件并按项目实际波长和通道修改；不得把示例波长作为固定规范。"
+}
